@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/table'
 import { Book, books } from './data/book'
 import { Label } from '@/components/ui/label'
+import { tagLabels, tags } from './data/tags'
 
 export const columns: ColumnDef<Book>[] = [
   {
@@ -230,27 +231,33 @@ export function DataTable() {
             className='max-w-sm'
           />
           <DropdownMenu>
-            <DropdownMenuTrigger className='min-w-20 w-auto'>All Tags</DropdownMenuTrigger>
-            <DropdownMenuContent>
+            <DropdownMenuTrigger className='min-w-20 w-auto' asChild>
+              <Button variant='outline'>All Tags</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align='start'>
               <DropdownMenuLabel>
                 <div className='flex items-center gap-3'>
-                  <Checkbox id='tags-recommend' />
+                  <Checkbox id='tags-recommend' value='recommend' />
                   <Label htmlFor='tags-recommend'>Recommend</Label>
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuLabel>
                 <div className='flex items-center gap-3'>
-                  <Checkbox id='tags-hothit' />
+                  <Checkbox id='tags-hothit' value='hot hit' />
                   <Label htmlFor='tags-hothit'>Hot hit</Label>
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>
-                <div className='flex items-center gap-3'>
-                  <Checkbox id='tags-action' />
-                  <Label htmlFor='tags-action'>Action</Label>
-                </div>
-              </DropdownMenuLabel>
+              {tags.map((tag) => (
+                <DropdownMenuLabel key={tag}>
+                  <div className='flex items-center gap-3'>
+                    <Checkbox id={`tags-${tag}`} value={tag} />
+                    <Label htmlFor={`tags-${tag}`} className='capitalize'>
+                      {tag.replaceAll('-', ' ')}
+                    </Label>
+                  </div>
+                </DropdownMenuLabel>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
